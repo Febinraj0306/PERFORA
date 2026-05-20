@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+.navbar {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.navbar-pill {
+  display: flex;
+  gap: 48px;
+  padding: 16px 48px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.nav-item {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #e5989b; /* Elegant pink */
+  font-family: 'Playfair Display', serif; /* Luxury premium font */
+  font-size: 1.1rem; /* Slightly larger for elegant serif readability */
+  text-transform: uppercase;
+  font-weight: 700; /* Bold text */
+  letter-spacing: 0.15em;
+  padding: 8px 4px;
+  transition: all 0.4s ease;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #e5989b;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item:hover {
+  transform: translateY(-2px);
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .navbar-pill {
+    gap: 20px;
+    padding: 12px 28px;
+  }
+  .nav-item {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+}
